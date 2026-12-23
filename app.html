@@ -435,6 +435,60 @@ button{font-family:inherit}
 .ocr-result{display:flex;flex-direction:column;gap:8px}
 .ocr-tip{font-size:11px;color:var(--muted);font-weight:500;line-height:1.5}
 
+/* ============ 我的：轻量面板（顶部入口 + 底部弹层） ============ */
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.me-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 4px;border-radius:999px;border:1px solid #d9e8dc;background:#fff;color:var(--green-800);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:var(--sd);transition:transform .2s,background .2s;white-space:nowrap}
+.me-btn:hover{transform:translateY(-1px);background:var(--green-50)}
+.me-btn-ava{width:27px;height:27px;border-radius:50%;background:linear-gradient(140deg,#2f8253,#1f5d3b);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;flex-shrink:0;line-height:1}
+.me-btn-name{max-width:72px;overflow:hidden;text-overflow:ellipsis}
+.me-card,.me-stats,.me-sec,.me-list{flex-shrink:0}
+.me-card{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e0ebe2;border-radius:18px;padding:12px;box-shadow:var(--sd)}
+.me-ava{width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,#2f8253,#1f5d3b);color:#fff;font-size:19px;font-weight:900;display:grid;place-items:center;flex-shrink:0}
+.me-edit{flex:1;min-width:0}
+.me-edit label{display:block;font-size:11px;font-weight:800;color:#5b6d61;margin-bottom:4px}
+.me-edit-row{display:flex;gap:6px}
+.sheet .me-edit input{height:34px;padding:0 10px;border-radius:10px;font-size:13.5px;font-weight:700;min-width:0;flex:1}
+.me-save{border:none;border-radius:10px;background:var(--green-700);color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:0 13px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.me-save:hover{background:var(--green-600)}
+.me-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.me-stat{background:#fff;border:1px solid #e0ebe2;border-radius:16px;padding:10px 4px;text-align:center}
+.me-stat b{display:block;font-size:19px;font-weight:900;color:var(--green-800);line-height:1.25}
+.me-stat span{display:block;font-size:11px;color:var(--muted);font-weight:700;line-height:1.35}
+.me-sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:3px;padding:0 2px}
+.me-sec strong{font-size:14px;font-weight:900;letter-spacing:-.1px}
+.me-sec em{font-style:normal;font-size:11px;color:var(--muted);font-weight:600}
+.me-list{background:#fff;border:1px solid #e0ebe2;border-radius:18px;overflow:hidden}
+.me-freq-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border-bottom:1px solid #eef3ee}
+.me-freq-row:last-child{border-bottom:0}
+.me-freq-row .iicon{width:36px;height:36px;border-radius:11px;font-size:17px}
+.me-freq-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.me-freq-main strong{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-freq-main small{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-rebuy{flex-shrink:0;border:1px solid #cfe2d5;background:#f3f9f4;color:var(--green-800);font-family:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:6px 11px;cursor:pointer;transition:background .2s,border-color .2s}
+.me-rebuy:hover{background:#e6f3e9}
+.me-rebuy.done{background:#eef4ef;color:#7a8c7f;border-color:#dfeae2;cursor:default}
+.me-empty{padding:16px 14px;font-size:12px;line-height:1.65;color:var(--muted);text-align:center}
+.me-hist-row{border-bottom:1px solid #eef3ee}
+.me-hist-row:last-child{border-bottom:0}
+.me-hist-row summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 12px;cursor:pointer}
+.me-hist-row summary::-webkit-details-marker{display:none}
+.me-hist-row summary:hover{background:#fafcf9}
+.h-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.h-meta b{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-meta small{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-arrow{color:#8fa394;font-size:14px;flex-shrink:0;transition:transform .2s}
+.me-hist-row[open] .h-arrow{transform:rotate(180deg)}
+.h-items{padding:0 12px 9px;display:flex;flex-wrap:wrap;gap:5px}
+.h-tag{font-size:11px;background:#f3f8f4;border:1px solid #e5efe7;border-radius:999px;padding:4px 8px;color:#3d5245;font-weight:700;line-height:1.35}
+.h-actions{padding:0 12px 11px}
+.h-actions .btn{height:34px;font-size:12.5px}
+@media (max-width:520px){
+  .topbar-inner{gap:8px}
+  .topbar-actions{gap:6px}
+  .me-btn{padding:0 5px 0 4px}
+  .me-btn-name{display:none}
+}
+
 /* ============ 响应式 ============ */
 @media (min-width:761px){
   .tabbar{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(640px,calc(100% - 40px));padding:6px;border:1px solid rgba(214,231,219,.9);border-radius:26px;gap:2px;box-shadow:0 16px 44px rgba(15,40,25,.2),0 2px 6px rgba(15,40,25,.06)}
@@ -532,7 +586,13 @@ button{font-family:inherit}
         <span class="brand-logo"><svg class="ico"><use href="#i-cart"/></svg></span>
         <span class="brand-text"><strong>家庭采购助手</strong><em>完整版 · 数据保存在本机</em></span>
       </a>
-      <a class="back-link" href="index.html">← 返回介绍页</a>
+      <div class="topbar-actions">
+        <button class="me-btn" type="button" id="meBtn" data-me aria-label="打开我的：昵称、历史采购、常购">
+          <span class="me-btn-ava" id="meAva" aria-hidden="true">田</span>
+          <span class="me-btn-name" id="meNameLabel">田富贵</span>
+        </button>
+        <a class="back-link" href="index.html">← 返回介绍页</a>
+      </div>
     </div>
   </header>
 
@@ -1123,6 +1183,21 @@ button{font-family:inherit}
   var foldedGroups = {};       /* 分组折叠状态 */
   var navState = {active:false, stops:[], idx:0, finished:false};
 
+  var DEFAULT_PROFILE_NAME = '田富贵';
+
+  function seedHistory(now){
+    function it(name, qty){ return {name:name, qty:qty}; }
+    var D = 24 * 3600e3;
+    return [
+      { id:'h-seed-1', ts: now - 2*D, note:'日常补货', store: STORE_INFO.name,
+        items:[it('牛奶','2瓶'),it('鸡蛋','1盒'),it('抽纸','2包'),it('垃圾袋','2卷'),it('酸奶','4杯'),it('蓝莓','2盒'),it('苹果','1斤'),it('洗衣液','1瓶')] },
+      { id:'h-seed-2', ts: now - 6*D, note:'每周家庭采购', store: STORE_INFO.name,
+        items:[it('牛奶','2瓶'),it('鸡蛋','2盒'),it('苹果','1斤'),it('香蕉','1把'),it('生菜','1颗'),it('番茄','2个'),it('黄瓜','2根'),it('土豆','4个'),it('酸奶','4杯'),it('黄油','1块'),it('面包','1袋'),it('抽纸','2包'),it('洗衣液','1瓶'),it('牙膏','1支')] },
+      { id:'h-seed-3', ts: now - 11*D, note:'周末火锅局', store: STORE_INFO.name,
+        items:[it('牛肉','1斤'),it('羊肉','1盒'),it('冷冻虾仁','1袋'),it('鱼丸','1袋'),it('金针菇','2把'),it('生菜','1颗'),it('豆腐','1盒'),it('宽粉','1袋'),it('可乐','2瓶'),it('啤酒','6罐'),it('土豆','4个'),it('玉米','2根')] }
+    ];
+  }
+
   function seedState(){
     var now = Date.now();
     var H = 3600e3, M = 60e3;
@@ -1206,7 +1281,10 @@ button{font-family:inherit}
         {who:'爸爸', avatar:'👨', text:'加入了家庭共享', ts: now - 27*H},
         {who:'女儿', avatar:'👧', text:'添加了「香蕉 1把」到清单（蔬果区）', ts: now - 10*M},
         {who:'妈妈', avatar:'👩', text:'添加了「牛奶 1瓶」到清单（待整理）', ts: now - 20*M}
-      ]
+      ],
+      profile: {name: DEFAULT_PROFILE_NAME},
+      history: seedHistory(now),
+      lastOrderKey: ''
     };
   }
 
@@ -1231,11 +1309,27 @@ button{font-family:inherit}
             if(!t.emoji) t.emoji = '📋';
             if(typeof t.reminderOn !== 'boolean') t.reminderOn = false;
           });
+          var hist = null;
+          if(Object.prototype.toString.call(d.history) === '[object Array]'){
+            hist = d.history.filter(function(h){
+              return h && Object.prototype.toString.call(h.items) === '[object Array]';
+            }).map(function(h){
+              var items = h.items.filter(function(it){ return it && it.name; }).map(function(it){
+                return {name:String(it.name), qty:it.qty || '1份'};
+              });
+              return {id:String(h.id || ('h' + (h.ts || Date.now()))), ts:Number(h.ts) || Date.now(), note:h.note || '清单采买', store:h.store || STORE_INFO.name, items:items};
+            }).filter(function(h){ return h.items.length; });
+          } else {
+            hist = seedHistory(Date.now());
+          }
           S = {
             nextId: Math.max(d.nextId || 0, maxId + 1),
             products: d.products,
             templates: d.templates,
-            familyLog: Object.prototype.toString.call(d.familyLog) === '[object Array]' ? d.familyLog : []
+            familyLog: Object.prototype.toString.call(d.familyLog) === '[object Array]' ? d.familyLog : [],
+            profile: {name: (d.profile && typeof d.profile.name === 'string' && d.profile.name.trim()) ? d.profile.name.trim().slice(0, 12) : DEFAULT_PROFILE_NAME},
+            history: hist,
+            lastOrderKey: typeof d.lastOrderKey === 'string' ? d.lastOrderKey : ''
           };
           return;
         }
@@ -1245,7 +1339,10 @@ button{font-family:inherit}
   }
   function save(){
     try{
-      localStorage.setItem(KEY, JSON.stringify({v:2, nextId:S.nextId, products:S.products, templates:S.templates, familyLog:S.familyLog}));
+      localStorage.setItem(KEY, JSON.stringify({
+        v:3, nextId:S.nextId, products:S.products, templates:S.templates, familyLog:S.familyLog,
+        profile:S.profile, history:S.history, lastOrderKey:S.lastOrderKey || ''
+      }));
     }catch(e){}
   }
 
@@ -1299,9 +1396,11 @@ button{font-family:inherit}
     var p = findById(id);
     if(!p) return;
     p.done = !p.done;
+    var logged = maybeRecordPurchase();
     save();
     renderAll();
     if(navState.active) renderNav();
+    if(logged && !navState.active) toast('🎉 全部买齐！已记入历史采购，常购已更新');
   }
 
   /* ✨ 一键智能整理：未分类 → 自动归类；同名商品 → 合并数量、待购状态取并集 */
@@ -1391,6 +1490,168 @@ button{font-family:inherit}
     if(reset) parts.push(reset + ' 件重新标记待购');
     if(skip) parts.push(skip + ' 件已在清单');
     toast('🔄 已复用「' + t.name + '」：' + parts.join('，'));
+  }
+
+  /* ============================================================
+     我的：昵称 / 历史采购 / 常购（全部存在本机）
+  ============================================================ */
+  function profileInitial(){
+    var n = (S && S.profile && S.profile.name) ? S.profile.name.trim() : '';
+    return n ? n.charAt(0).toUpperCase() : '我';
+  }
+  function updateMeButton(){
+    var nm = (S && S.profile && S.profile.name) ? S.profile.name : DEFAULT_PROFILE_NAME;
+    var a = $('#meAva'), b = $('#meNameLabel'), btn = $('#meBtn');
+    if(a) a.textContent = profileInitial();
+    if(b) b.textContent = nm;
+    if(btn) btn.setAttribute('aria-label', '我的：' + nm + '（昵称、历史采购、常购）');
+  }
+  function fmtHistTime(ts){
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  /* 常购：按历史采购出现次数排序；数量取最近一次购买的数量 */
+  function frequentItems(limit){
+    var map = {}, order = 0;
+    S.history.forEach(function(h){
+      var seen = {};
+      h.items.forEach(function(it){
+        if(seen[it.name]) return;
+        seen[it.name] = 1;
+        if(!map[it.name]){
+          map[it.name] = {name:it.name, qty:it.qty || '1份', count:0, lastTs:h.ts, order:order++};
+        }
+        map[it.name].count++;
+      });
+    });
+    return Object.keys(map).map(function(k){ return map[k]; }).sort(function(a, b){
+      return (b.count - a.count) || (b.lastTs - a.lastTs) || (a.order - b.order);
+    }).slice(0, limit || 8);
+  }
+  function orderKeyOf(list){
+    return list.map(function(p){ return p.id + '|' + p.name + '|' + p.qty; }).join(';;');
+  }
+  /* 清单里的商品全部勾选买齐时，自动生成一条历史采购（同一份清单不重复记） */
+  function maybeRecordPurchase(){
+    if(!S.products.length) return false;
+    for(var i = 0; i < S.products.length; i++){ if(!S.products[i].done) return false; }
+    var key = orderKeyOf(S.products);
+    if(S.lastOrderKey === key) return false;
+    S.lastOrderKey = key;
+    S.history.unshift({
+      id: 'h' + Date.now(),
+      ts: Date.now(),
+      note: '清单采买',
+      store: STORE_INFO.name,
+      items: S.products.map(function(p){ return {name:p.name, qty:p.qty}; })
+    });
+    if(S.history.length > 40) S.history = S.history.slice(0, 40);
+    save();
+    return true;
+  }
+  function profileSheetHTML(){
+    var name = S.profile.name || DEFAULT_PROFILE_NAME;
+    var hist = S.history;
+    var shown = hist.slice(0, 10);
+    var freq = frequentItems(8);
+    var kinds = frequentItems(999).length;
+    var total = hist.reduce(function(n, h){ return n + h.items.length; }, 0);
+
+    var freqHTML;
+    if(freq.length){
+      freqHTML = freq.map(function(f){
+        return '<div class="me-freq-row">' + iconHTML(f.name, iconOf(f.name), 'iicon') +
+          '<span class="me-freq-main"><strong>' + esc(f.name) + '</strong><small>买过 ' + f.count + ' 次 · 上次 ' + esc(f.qty) + '</small></span>' +
+          '<button type="button" class="me-rebuy" data-rebuy="' + esc(f.name) + '">＋ 再买</button></div>';
+      }).join('');
+    } else {
+      freqHTML = '<div class="me-empty">清单全部勾选买齐后，会自动记入历史采购，常购也会排出来</div>';
+    }
+
+    var histHTML;
+    if(shown.length){
+      histHTML = shown.map(function(h){
+        var tags = h.items.map(function(it){ return '<span class="h-tag">' + esc(it.name) + ' ' + esc(it.qty) + '</span>'; }).join('');
+        return '<details class="me-hist-row"><summary>' +
+            '<span class="h-meta"><b>' + esc(h.note || '清单采买') + '</b><small>' + fmtHistTime(h.ts) + ' · ' + h.items.length + ' 件 · ' + esc(h.store || STORE_INFO.name) + '</small></span>' +
+            '<span class="h-arrow" aria-hidden="true">⌄</span>' +
+          '</summary>' +
+          '<div class="h-items">' + tags + '</div>' +
+          '<div class="h-actions"><button type="button" class="btn ghost sm block" data-hrebuy="' + esc(h.id) + '">再来一单（' + h.items.length + ' 件）</button></div>' +
+        '</details>';
+      }).join('');
+    } else {
+      histHTML = '<div class="me-empty">还没有历史采购。把一份清单全部买齐，就会自动记在这里</div>';
+    }
+
+    return '<div class="sheet-head"><h3>我的</h3><button type="button" class="sheet-close" data-close aria-label="关闭">✕</button></div>' +
+      '<div class="sheet-body">' +
+        '<div class="me-card">' +
+          '<span class="me-ava" id="meSheetAva" aria-hidden="true">' + esc(profileInitial()) + '</span>' +
+          '<div class="me-edit"><label for="meName">账号昵称</label>' +
+            '<div class="me-edit-row"><input id="meName" type="text" maxlength="12" value="' + esc(name) + '" placeholder="怎么称呼你" autocomplete="off">' +
+            '<button type="button" class="me-save" data-me-save>保存</button></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="me-stats">' +
+          '<div class="me-stat"><b>' + hist.length + '</b><span>历史采购</span></div>' +
+          '<div class="me-stat"><b>' + total + '</b><span>累计买过（件）</span></div>' +
+          '<div class="me-stat"><b>' + kinds + '</b><span>常购种类</span></div>' +
+        '</div>' +
+        '<div class="me-sec"><strong>我的常购</strong><em>' + (freq.length ? '按购买次数排序 · 点一下再买' : '暂无数据') + '</em></div>' +
+        '<div class="me-list">' + freqHTML + '</div>' +
+        '<div class="me-sec"><strong>历史采购</strong><em>' + (hist.length ? '最近 ' + shown.length + ' 次 · 点开看明细' : '暂无记录') + '</em></div>' +
+        '<div class="me-list">' + histHTML + '</div>' +
+        '<p class="sheet-note">昵称、历史采购和常购只保存在本机浏览器；把清单里的商品全部勾选买齐，会自动新增一条历史采购。</p>' +
+      '</div>';
+  }
+  function openProfileSheet(){
+    openSheet(profileSheetHTML());
+    var inp = $('#meName');
+    if(inp){
+      inp.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ e.preventDefault(); saveProfileName(); }
+      });
+    }
+  }
+  function saveProfileName(){
+    var inp = $('#meName');
+    if(!inp) return;
+    var nm = inp.value.replace(/\s+/g, ' ').trim();
+    if(!nm){ toast('昵称不能为空'); inp.focus(); return; }
+    if(nm.length > 12) nm = nm.slice(0, 12);
+    S.profile.name = nm;
+    save();
+    inp.value = nm;
+    var a = $('#meSheetAva');
+    if(a) a.textContent = profileInitial();
+    updateMeButton();
+    toast('昵称已保存：' + nm);
+  }
+  function rebuyFrequent(name, btn){
+    var list = frequentItems(999), f = null;
+    for(var i = 0; i < list.length; i++){ if(list[i].name === name){ f = list[i]; break; } }
+    if(!f) return;
+    var res = addPiece({name:f.name, qty:f.qty}, 'history');
+    save();
+    renderAll();
+    if(btn){ btn.classList.add('done'); btn.disabled = true; btn.textContent = '已加入 ✓'; }
+    toast((res.status === 'reset' ? '🔄 已重新加入：' : '🛒 已加入清单：') + f.name + ' ' + f.qty);
+  }
+  function rebuyHistory(id){
+    var h = null;
+    for(var i = 0; i < S.history.length; i++){ if(S.history[i].id === id){ h = S.history[i]; break; } }
+    if(!h) return;
+    var res = {added:0, merged:0, reset:0};
+    h.items.forEach(function(it){
+      var r = addPiece({name:it.name, qty:it.qty}, 'history');
+      res[r.status]++;
+    });
+    save();
+    closeOverlay();
+    renderAll();
+    switchTab('list');
+    toast('🛒 已把「' + (h.note || '清单采买') + '」加入清单：' + describeResult(res));
   }
 
   /* 家庭共享：模拟家人添加 */
@@ -1940,6 +2201,7 @@ button{font-family:inherit}
     renderTemplates();
     renderFamily();
     renderTabBadge();
+    updateMeButton();
   }
 
   /* ============================================================
@@ -2647,11 +2909,17 @@ button{font-family:inherit}
     /* 家庭 */
     if((el = e.target.closest('[data-fam]'))){ familyAdd(el.getAttribute('data-fam')); return; }
 
+    /* 我的：昵称 / 历史采购 / 常购 */
+    if(e.target.closest('[data-me]')){ openProfileSheet(); return; }
+    if(e.target.closest('[data-me-save]')){ saveProfileName(); return; }
+    if((el = e.target.closest('[data-rebuy]'))){ rebuyFrequent(el.getAttribute('data-rebuy'), el); return; }
+    if((el = e.target.closest('[data-hrebuy]'))){ rebuyHistory(el.getAttribute('data-hrebuy')); return; }
+
     /* 重置演示数据 */
     if(e.target.closest('[data-reset]')){
       openDialog({
         title: '重置演示数据？',
-        text: '会清空你在本机添加的商品、勾选进度和模板修改，恢复到初始演示清单。',
+        text: '会清空你在本机添加的商品、勾选进度、昵称、历史采购和模板修改，恢复到初始演示数据。',
         actions: [
           {label:'取消', cls:'ghost'},
           {label:'重置', cls:'red', fn: function(){
