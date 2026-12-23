@@ -736,7 +736,7 @@ button{font-family:inherit}
               <div class="store-cap">示意图按门店公开分区顺序绘制，非实测比例；步行距离为按图估算，实际以门店现场为准。</div>
             </div>
 
-            <div class="card route-card">
+            <div class="card route-card" id="routeCard">
               <div class="ro-head">
                 <span>采购进度</span>
                 <strong id="rtCount">0/0</strong>
@@ -2221,6 +2221,27 @@ button{font-family:inherit}
     window.scrollTo(0, 0);
     renderAll();
   }
+
+  /* 支持从介绍页深链到对应标签：app.html#collect / #list / #route / #template / #family
+     #route-load 额外滚到路线站点/装车提示，别名 #find 等同 #route */
+  function parseHashRoute(){
+    var raw = String(location.hash || '').replace(/^#\/?/, '').split('?')[0].toLowerCase();
+    if(raw.indexOf('page-') === 0) raw = raw.slice(5);
+    if(raw === 'find') return {tab:'route', focus:''};
+    if(raw === 'route-load' || raw === 'load') return {tab:'route', focus:'routeCard'};
+    if(TABS.indexOf(raw) > -1) return {tab:raw, focus:''};
+    return {tab:'collect', focus:''};
+  }
+  function applyHashRoute(){
+    var r = parseHashRoute();
+    switchTab(r.tab);
+    if(r.focus){
+      setTimeout(function(){
+        var el = document.getElementById(r.focus);
+        if(el && el.scrollIntoView) el.scrollIntoView({block:'start'});
+      }, 80);
+    }
+  }
   function setListView(v){
     if(['zone','priority','route'].indexOf(v) === -1) return;
     listView = v;
@@ -2999,8 +3020,9 @@ button{font-family:inherit}
     });
   }
 
-  /* 初始页 */
-  switchTab('collect');
+  /* 初始页：按 URL hash 进入对应标签页，默认收集页 */
+  window.addEventListener('hashchange', applyHashRoute);
+  applyHashRoute();
 })();
 </script>
 </body>
